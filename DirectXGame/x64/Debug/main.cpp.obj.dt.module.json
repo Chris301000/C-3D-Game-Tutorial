@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "DirectXGame\\x64\\Debug\\main.cpp.obj.dt.obj",
+            "outputs": [
+                "DirectXGame\\x64\\Debug\\main.cpp.obj.dt.module.json",
+                "DirectXGame\\x64\\Debug\\main.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

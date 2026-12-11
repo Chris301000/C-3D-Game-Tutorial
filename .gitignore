@@ -71,3 +71,8 @@ Testing/
 Bin/
 Intermediate/
 *.vcxproj.user
+
+.vs/
+Bin/
+Intermediate/
+*.vcxproj.user

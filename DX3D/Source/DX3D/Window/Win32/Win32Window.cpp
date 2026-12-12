@@ -20,7 +20,7 @@ static LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT msg, WPARAM wparam, LPAR
 
 
 
-dx3d::Window::Window(const WindowDesc& desc): Base(desc.base)
+dx3d::Window::Window(const WindowDesc& desc): Base(desc.base), m_size(desc.size)
 {
 	auto registerWindowClassFunction = []()
 		{
@@ -35,11 +35,10 @@ dx3d::Window::Window(const WindowDesc& desc): Base(desc.base)
 
 	if (!windowClassId)
 	{
-		getLogger().log(Logger::LogLevel::Error, "RegisterClassEx failed");
-		throw std::runtime_error("RegisterClassEx failed");
+		DX3DLogErrorAndThrow("RegisterClassEx failed");
 	}
 
-	RECT rc{ 0,0,1280,720 };
+	RECT rc{ 0,0,m_size.width,m_size.height};
 	AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, false);
 
 	m_handle = CreateWindowEx(NULL,MAKEINTATOM(windowClassId), L"PardCode | C++ 3D Game Tutorial Series",
@@ -49,8 +48,7 @@ dx3d::Window::Window(const WindowDesc& desc): Base(desc.base)
 
 	if (!m_handle)
 	{
-		getLogger().log(Logger::LogLevel::Error, "CreateWindowEx failed");
-		throw std::runtime_error("CreateWindowEx failed");
+		DX3DLogErrorAndThrow("CreateWindowEx failed");
 	}
 
 	ShowWindow(static_cast<HWND>(m_handle), SW_SHOW);
